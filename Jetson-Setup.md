@@ -37,15 +37,88 @@ You will primarily interact with the racer over a remote connection. SSH is conv
 ssh your-user@your-board-ip
 ```
 
-6. Installing ROS
+6. Remote Desktop over VNC (optional)
+
+When you need the GUI (RViz, the network settings in step 10, etc.) without plugging in a monitor, you can view the Jetson's desktop over VNC. The setup below mirrors the real desktop, so a DisplayPort monitor and VNC show the same session, and it keeps working with no monitor attached.
+
+Install x11vnc and set a VNC password (answer `y` to save it):
+```
+sudo apt install -y x11vnc
+x11vnc -storepasswd ~/.vnc/passwd
+```
+
+x11vnc can only share an Xorg session, not Wayland, and it needs a logged-in desktop to share. Enable auto-login on Xorg by editing "/etc/gdm3/custom.conf" so the `[daemon]` section reads:
+```
+[daemon]
+AutomaticLoginEnable=true
+AutomaticLogin=your-user
+WaylandEnable=false
+```
+
+Create a user service that starts x11vnc with the desktop session. It only listens on localhost, so it is reached through an SSH tunnel rather than exposed on the network:
+```
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/x11vnc.service <<'EOF'
+[Unit]
+Description=x11vnc mirror of the physical desktop
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/x11vnc -rfbauth %h/.vnc/passwd -rfbport 5900 -localhost -forever -shared -noxdamage -repeat -xrandr
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable x11vnc
+```
+
+With no monitor attached, the Jetson falls back to a 640x480 screen and GNOME draws nothing, so VNC shows only black. DisplayPort dummy plugs/emulators were not detected by our Orin, so instead we tell the NVIDIA driver that a 1920x1080 monitor is always connected to the DisplayPort output (`DFP-0`). First generate a 1080p EDID (the monitor description the driver reads):
+```
+python3 - <<'EOF'
+e = bytes.fromhex(
+ "00FFFFFFFFFFFF0031D800000000000001" "1E010380351E780AEE91A3544C99260F5054210800"
+ "D1C081C0010101010101010101010101"
+ "023A801871382D40582C4500132A2100001E"
+ "000000FD00324B1E5311000A202020202020"
+ "000000FC005669727475616C44500A202020"
+ "000000100000000000000000000000000000" "00")
+open("/tmp/edid-1080p.bin", "wb").write(e + bytes([(-sum(e)) % 256]))
+EOF
+sudo install -m 644 /tmp/edid-1080p.bin /etc/X11/edid-1080p.bin
+```
+
+Then back up "/etc/X11/xorg.conf" and add the last two options to its `Device` section:
+```
+Section "Device"
+    Identifier  "Tegra0"
+    Driver      "nvidia"
+    Option      "AllowEmptyInitialConfiguration" "true"
+    Option      "ConnectedMonitor" "DFP-0"
+    Option      "CustomEDID" "DFP-0:/etc/X11/edid-1080p.bin"
+EndSection
+```
+
+Reboot. The board should log in on its own and `DISPLAY=:0 xrandr` should show `DP-0 connected primary 1920x1080`. To connect from your computer, open a tunnel and point a VNC viewer (e.g. TigerVNC: `sudo apt install tigervnc-viewer`) at it:
+```
+ssh -L 5900:localhost:5900 your-user@your-board-ip -N &
+vncviewer localhost::5900
+```
+
+A real monitor plugged into the DisplayPort will still work and show the same desktop, but always at 1920x1080 rather than its native resolution. To undo the forced monitor, remove the two options from "/etc/X11/xorg.conf" and reboot.
+
+7. Installing ROS
 
 Follow the [official ROS2 humble docs](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html) to get ROS2 setup on the racer. At the install step, you can chose the ROS-Base Install (Bare Bones), as it is sufficient for working with the racer.
 
-7. Installing rosdep
+8. Installing rosdep
 
 Rosdep is required to install driver stack dependencies. The [rosdep docs](https://docs.ros.org/en/humble/Installation/Alternatives/Ubuntu-Install-Binary.html#installing-and-initializing-rosdep) should be followed to do this.
 
-8. Setting up udev rules
+9. Setting up udev rules
 
 Since the VESC is connected via USB, it may not reliably appear as the same device to Ubunut. Thus, it is necessary to create the following udev rule in the file "/etc/udev/rules.d/99-vesc.rules"
 ```
@@ -60,7 +133,7 @@ sudo udevadm trigger
 
 After rebooting the Jetson, the VESC should appear when performing "ls /dev/sensors"
 
-9. Setting up Lidar connection
+10. Setting up Lidar connection
 
 The Hokuyo 10LX connects to the Jetson via ethernet. It is this necessary to configure a static connection to it so it can be used.
 
