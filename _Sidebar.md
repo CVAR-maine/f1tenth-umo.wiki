@@ -8,6 +8,7 @@
 * [[Final Assembly | Final-Assembly]]
 ### Installing Software
 * [[Jetson Setup | Jetson-Setup]]
+  * [Remote Desktop (VNC)](Jetson-Setup#remote-desktop-over-vnc)
 * [[VESC Setup | VESC-Setup]]
 ### Running F1Tenth Exploration
 * [[Files in this Repo | Repo-Files]]

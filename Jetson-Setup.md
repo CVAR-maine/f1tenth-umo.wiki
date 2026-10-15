@@ -37,6 +37,8 @@ You will primarily interact with the racer over a remote connection. SSH is conv
 ssh your-user@your-board-ip
 ```
 
+<a id="remote-desktop-over-vnc"></a>
+
 6. Remote Desktop over VNC (optional)
 
 When you need the GUI (RViz, the network settings in step 10, etc.) without plugging in a monitor, you can view the Jetson's desktop over VNC. The setup below mirrors the real desktop, so a DisplayPort monitor and VNC show the same session, and it keeps working with no monitor attached.
