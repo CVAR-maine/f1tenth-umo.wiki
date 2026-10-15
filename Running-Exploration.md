@@ -44,15 +44,15 @@ sudo sysctl -p /etc/sysctl.d/60-ros2-large-messages.conf
 3. Determining servo limits
 
 * Clear a distance of at least 3m.
-* Run `set_drive.sh 0.4 2.0` to attempt to drive forwards.
+* From the `f1tenth_exploration` folder, run `./drive_fwd.sh 0.4 2.0` to drive forwards at 0.4 m/s for 2 s.
 * If the car veers to the left, the offset must be raised. If the car veers to the right, the offset must be lowered.
-* The offset can be set with `set_offset.sh <value>`
+* The offset can be set with `./set_offset.sh <value>`
 
 4. Start the stack
 
 The stack can be started without causing the racer to move so checks can be performed.
 ```
-./run-exploration.sh --no-drive
+./run_exploration.sh --no-drive
 ```
 Then, run the following to verify that the stack is properly configured.
 ```
@@ -74,8 +74,14 @@ ros2 topic hz /scan               # ~40 Hz
 ros2 topic hz /imu/data           # ~60 Hz
 ros2 topic hz /odometry/filtered  # ~42 Hz
 ```
+When the checks pass, stop the stack before starting exploration (the launcher refuses to start while a session is already running):
+```
+./run_exploration.sh --kill
+```
 
 5. Starting Exploration
+
+**Safety:** the racer drives itself through space it has not mapped yet. Put it on the ground in a flat, enclosed area with no stairs, drop-offs or cables, and stay with it. The joystick is the e-stop: holding the deadman button (LB, button 4) gives the joystick priority over Nav2, so with the stick left centred the car stops. Do not push the stick while holding it, since manual control is scaled far above Nav2's 0.5 m/s cap. This only works while the joystick is connected and the stack is running, so check it is paired (`ls /dev/input/js*`) before every run.
 
 Running the following will run exploration on the racer with tmux attached to it.
 ```
