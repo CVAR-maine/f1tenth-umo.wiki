@@ -78,7 +78,15 @@ systemctl --user daemon-reload
 systemctl --user enable x11vnc
 ```
 
-With no monitor attached, the Jetson falls back to a 640x480 screen and GNOME draws nothing, so VNC shows only black. DisplayPort dummy plugs/emulators were not detected by our Orin, so instead we tell the NVIDIA driver that a 1920x1080 monitor is always connected to the DisplayPort output (`DFP-0`). First generate a 1080p EDID (the monitor description the driver reads):
+With no monitor attached, the Jetson falls back to a 640x480 screen and GNOME draws nothing, so VNC shows only black. DisplayPort dummy plugs/emulators were not detected by our Orin, so instead we tell the NVIDIA driver that a monitor is always connected to the DisplayPort output (`DFP-0`), and give it that monitor's EDID (the description a monitor reports about itself).
+
+Use the EDID of the monitor you actually plug in. With the monitor connected (through the adapter, if you use one), copy its EDID:
+```
+sudo cp /sys/class/drm/card*-DP-*/edid /etc/X11/monitor-edid.bin
+```
+This matters if you use a DisplayPort-to-HDMI adapter. We first tried a generic 1080p EDID: headless VNC worked, but the HDMI monitor went blank, because the driver sent a native DisplayPort signal that the passive adapter could not convert. The monitor's real EDID, read through the adapter, includes its HDMI section, so both the monitor and headless VNC work, at the monitor's native resolution.
+
+If you will never attach a monitor (or only use native DisplayPort ones), you can generate a generic 1080p EDID instead:
 ```
 python3 - <<'EOF'
 e = bytes.fromhex(
@@ -90,7 +98,7 @@ e = bytes.fromhex(
  "000000100000000000000000000000000000" "00")
 open("/tmp/edid-1080p.bin", "wb").write(e + bytes([(-sum(e)) % 256]))
 EOF
-sudo install -m 644 /tmp/edid-1080p.bin /etc/X11/edid-1080p.bin
+sudo install -m 644 /tmp/edid-1080p.bin /etc/X11/monitor-edid.bin
 ```
 
 Then back up "/etc/X11/xorg.conf" and add the last two options to its `Device` section:
@@ -100,17 +108,17 @@ Section "Device"
     Driver      "nvidia"
     Option      "AllowEmptyInitialConfiguration" "true"
     Option      "ConnectedMonitor" "DFP-0"
-    Option      "CustomEDID" "DFP-0:/etc/X11/edid-1080p.bin"
+    Option      "CustomEDID" "DFP-0:/etc/X11/monitor-edid.bin"
 EndSection
 ```
 
-Reboot. The board should log in on its own and `DISPLAY=:0 xrandr` should show `DP-0 connected primary 1920x1080`. To connect from your computer, open a tunnel and point a VNC viewer (e.g. TigerVNC: `sudo apt install tigervnc-viewer`) at it:
+Reboot. The board should log in on its own and `DISPLAY=:0 xrandr` should show `DP-0 connected primary` at the monitor's resolution (1920x1080 for the generic EDID). To connect from your computer, open a tunnel and point a VNC viewer (e.g. TigerVNC: `sudo apt install tigervnc-viewer`) at it:
 ```
 ssh -L 5900:localhost:5900 your-user@your-board-ip -N &
 vncviewer localhost::5900
 ```
 
-A real monitor plugged into the DisplayPort will still work and show the same desktop, but always at 1920x1080 rather than its native resolution. To undo the forced monitor, remove the two options from "/etc/X11/xorg.conf" and reboot.
+A monitor plugged into the DisplayPort shows the same desktop as VNC. The driver always uses the EDID in "/etc/X11/monitor-edid.bin", so if you switch to a different monitor, copy its EDID as above and reboot. To undo the forced monitor, remove the two options from "/etc/X11/xorg.conf" and reboot.
 
 7. Installing ROS
 
