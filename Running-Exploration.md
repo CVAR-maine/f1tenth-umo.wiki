@@ -27,6 +27,7 @@ Prevent network timout issues with topic publishing.
 export ROS_DOMAIN_ID=42
 export ROS_LOCALHOST_ONLY=1
 ```
+With loopback only, tools on your computer cannot see the racer's topics. To run RViz on your computer instead, set up the VPN and Cyclone DDS settings in [Jetson Setup step 11](Jetson-Setup#wireguard-vpn); they replace `ROS_LOCALHOST_ONLY=1` while still keeping other machines' ROS traffic out.
 
 The 64 kB UDP datagram limit can be exceeded, so it should be increased.
 ```

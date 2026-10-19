@@ -9,6 +9,7 @@
 ### Installing Software
 * [[Jetson Setup | Jetson-Setup]]
   * [Remote Desktop (VNC)](Jetson-Setup#remote-desktop-over-vnc)
+  * [WireGuard VPN](Jetson-Setup#wireguard-vpn)
 * [[VESC Setup | VESC-Setup]]
 ### Running F1Tenth Exploration
 * [[Files in this Repo | Repo-Files]]
