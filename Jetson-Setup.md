@@ -41,6 +41,9 @@ ssh your-user@your-board-ip
 
 6. Remote Desktop over VNC (optional)
 
+<details>
+<summary>Only needed if you want the Jetson's desktop without a monitor. Click to show the setup.</summary>
+
 When you need the GUI (RViz, the network settings in step 10, etc.) without plugging in a monitor, you can view the Jetson's desktop over VNC. The setup below mirrors the real desktop, so a DisplayPort monitor and VNC show the same session, and it keeps working with no monitor attached.
 
 Install x11vnc and set a VNC password (answer `y` to save it):
@@ -119,6 +122,8 @@ vncviewer localhost::5900
 ```
 
 A monitor plugged into the DisplayPort shows the same desktop as VNC. The driver always uses the EDID in "/etc/X11/monitor-edid.bin", so if you switch to a different monitor, copy its EDID as above and reboot. To undo the forced monitor, remove the two options from "/etc/X11/xorg.conf" and reboot.
+
+</details>
 
 7. Installing ROS
 
