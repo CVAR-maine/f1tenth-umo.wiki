@@ -8,6 +8,7 @@
 |---|---|
 | `vesc6_upenn_foc.xml` | Prewritten VESC motor configuration (see [VESC Setup](VESC-Setup)) |
 | `BOM.xlsx` | Every part needed to build the car (see [BOM](BOM)) |
+| `wireguard/wg0-car.conf.example`, `wireguard/wg0-computer.conf.example` | WireGuard configs for the racer and your computer, with placeholders for the keys (see [Jetson Setup step 11](Jetson-Setup#wireguard-vpn)) |
 
 ## `f1tenth_exploration`
 
@@ -61,3 +62,15 @@ Everything for autonomous exploration. It runs on the racer; see [Running Explor
 | `gap_probe.py` | Measures how wide the gaps in the map are |
 | `fwd_probe.py` | Drives straight while logging every stage of the command chain and the lidar range ahead |
 | `mount_probe.py`, `mount_probe_near.py` | Locate close lidar returns in the car's frame |
+
+## `remote_viz`
+
+Runs on your computer, to watch the racer in RViz over WireGuard. It uses ROS 2 Humble in Docker, so it works on Ubuntu 24.04.
+
+| File | What it does |
+|---|---|
+| `Dockerfile` | Builds the `f1tenth-humble-viz` image: Humble desktop plus Cyclone DDS (`docker build -t f1tenth-humble-viz remote_viz`) |
+| `run_viz.sh` | Starts RViz in the container with the display passed through; `./run_viz.sh bash` gives a ROS shell instead |
+| `rviz/explore.rviz` | RViz layout: map, both costmaps, scan, plan and the car |
+| `cyclonedds_pc.xml` | Cyclone DDS settings for your computer: `wg0` only, with the racer as a unicast peer |
+| `cyclonedds_car.xml` | The matching settings for the racer; copy to `~/.config/wg/cyclonedds.xml` |
