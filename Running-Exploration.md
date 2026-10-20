@@ -94,7 +94,7 @@ ros2 run nav2_map_server map_saver_cli -f ~/maps/run_$(date +%Y%m%d_%H%M%S)
 
 The SLAM map uses 5 cm cells and updates every second, with a scan added every 0.2 m or 0.17 rad of movement, so the frontiers keep up with the car. SLAM adds no scans while the car is parked, so the map at the start of a run is little more than the first scan.
 
-The explorer prints why it chose or rejected each goal in its tmux window. To watch the run from your computer in RViz, see [Jetson Setup step 12](Jetson-Setup#wireguard-vpn).
+The explorer prints why it chose or rejected each goal in its tmux window. To watch the run from your computer in RViz, see [WireGuard VPN](WireGuard-VPN).
 
 6. Tuning
 
@@ -159,7 +159,7 @@ Do not run ROS with `sudo` again.
 export ROS_DOMAIN_ID=42
 export ROS_LOCALHOST_ONLY=1
 ```
-With loopback only, tools on your computer cannot see the racer's topics. To run RViz on your computer, set up the VPN and Cyclone DDS settings in [Jetson Setup step 12](Jetson-Setup#wireguard-vpn); they replace `ROS_LOCALHOST_ONLY=1` while still keeping other machines' ROS traffic out.
+With loopback only, tools on your computer cannot see the racer's topics. To run RViz on your computer, set up the VPN and Cyclone DDS settings in [WireGuard VPN](WireGuard-VPN); they replace `ROS_LOCALHOST_ONLY=1` while still keeping other machines' ROS traffic out.
 </details>
 
 <details>
