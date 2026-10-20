@@ -10,7 +10,7 @@ The steps in the video follow these pages:
 
 1. [[Lower Chassis | Lower-Chassis]]: remove the shell and stock electronics, add standoffs.
 2. [[Upper Chassis | Upper-Chassis]]: mount the VESC, antennas, Jetson, power board and lidar on the platform deck.
-3. [[Final Assembly | Final-Assembly]]: join the two halves and wire everything up (see [[Wiring | Wiring]]).
+3. [[Final Assembly | Final-Assembly]]: join the two halves and wire everything up.
 
 ## Build progress
 

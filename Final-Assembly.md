@@ -1,6 +1,6 @@
 # Final Assembly
 
-Now that both halves of the racer are assembled, the upper and lower chassis can be joined and connected. The [[Wiring | Wiring]] page shows every connection from this page on one diagram.
+Now that both halves of the racer are assembled, the upper and lower chassis can be joined and connected.
 
 1. Mount the Upper Chassis
 
@@ -46,5 +46,5 @@ Use a micro-USB cable to connect the micro-USB port on the VESC to a USB-A port 
 
 8. Check the wiring
 
-Compare your car against the [[Wiring | Wiring]] page before connecting the battery. The finished car should look like this:
+Check every connection from the steps above before connecting the battery. The finished car should look like this:
 ![The finished car with all connections made.](images/build-finished-car.jpg)
