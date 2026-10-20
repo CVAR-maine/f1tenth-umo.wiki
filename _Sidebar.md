@@ -6,6 +6,8 @@
 * [[Lower Chassis | Lower-Chassis]]
 * [[Upper Chassis | Upper-Chassis]]
 * [[Final Assembly | Final-Assembly]]
+* [[Wiring | Wiring]]
+* [[Build Timelapse | Build-Timelapse]]
 ### Installing Software
 * [[Jetson Setup | Jetson-Setup]]
   * [Remote Desktop (VNC)](Jetson-Setup#remote-desktop-over-vnc)

@@ -1,6 +1,6 @@
 # Final Assembly
 
-Now that both halves of the racer are assembled, the upper and lower chassis can be joined and connected.
+Now that both halves of the racer are assembled, the upper and lower chassis can be joined and connected. The [[Wiring | Wiring]] page shows every connection from this page on one diagram.
 
 1. Mount the Upper Chassis
 
@@ -43,3 +43,8 @@ The jumper wires used in this step will likely have to be filed down to fit in t
 7. Connect the VESC to the Jetson
 
 Use a micro-USB cable to connect the micro-USB port on the VESC to a USB-A port on the Jetson.
+
+8. Check the wiring
+
+Compare your car against the [[Wiring | Wiring]] page before connecting the battery. The finished car should look like this:
+![The finished car with all connections made.](images/build-finished-car.jpg)
