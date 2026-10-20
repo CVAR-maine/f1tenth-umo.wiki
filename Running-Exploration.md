@@ -1,6 +1,6 @@
 # Running Exploration
 
-Make sure [this repo](https://github.com/le-manchot-UMO/f1tenth-umo) is cloned on the racer. You will need to interact with the contents of the `f1tenth_exploration` folder.
+Make sure [this repo](https://github.com/StepLogic/f1tenth-umo) is cloned on the racer. You will need to interact with the contents of the `f1tenth_exploration` folder.
 
 1. Install required packages
 

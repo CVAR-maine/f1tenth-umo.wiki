@@ -1,6 +1,6 @@
 # Files in this Repo
 
-[This repo](https://github.com/le-manchot-UMO/f1tenth-umo) contains the code needed to run real-time exploration on the racer.
+[This repo](https://github.com/StepLogic/f1tenth-umo) contains the code needed to run real-time exploration on the racer.
 
 ## `config`
 
