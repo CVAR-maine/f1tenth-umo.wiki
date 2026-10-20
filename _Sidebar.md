@@ -9,8 +9,8 @@
 ### Installing Software
 * [[Jetson Setup | Jetson-Setup]]
   * [F1TENTH Driver Stack](Jetson-Setup#driver-stack)
-  * [WireGuard VPN](Jetson-Setup#wireguard-vpn)
 * [[VESC Setup | VESC-Setup]]
+* [[WireGuard VPN (optional) | WireGuard-VPN]]
 ### Running F1Tenth Exploration
 * [[Files in this Repo | Repo-Files]]
 * [[Running Exploration | Running-Exploration]]
