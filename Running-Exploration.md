@@ -1,17 +1,25 @@
 # Running Exploration
 
-Make sure [this repo](https://github.com/StepLogic/f1tenth-umo) is cloned on the racer. You will need to interact with the contents of the `f1tenth_exploration` folder.
+You need the [Jetson setup](Jetson-Setup) done first, including the [F1TENTH driver stack](Jetson-Setup#driver-stack) in `~/f1tenth_ws`.
 
-1. Install required packages
+1. Install required packages and the code
 
-Both `Nav2` and `robot_localization` are required to run the explorer.
+Nav2, SLAM Toolbox and `robot_localization` run the stack; tmux, SciPy and Matplotlib are used by the launcher and the explorer.
 ```
 sudo apt update
 sudo apt install -y ros-humble-navigation2 ros-humble-nav2-bringup \
-                    ros-humble-robot-localization
+                    ros-humble-slam-toolbox ros-humble-robot-localization \
+                    tmux python3-scipy python3-matplotlib
 
 # should now report ~30 packages
 ros2 pkg list | grep -c nav2
+```
+
+Clone [this repo](https://github.com/StepLogic/f1tenth-umo) on the racer. The scripts expect the exploration folder at `~/f1tenth_exploration`, so link it there; every command below runs from that folder.
+```
+git clone https://github.com/StepLogic/f1tenth-umo.git ~/f1tenth-umo
+ln -s ~/f1tenth-umo/f1tenth_exploration ~/f1tenth_exploration
+cd ~/f1tenth_exploration
 ```
 
 2. Determining servo limits
@@ -86,7 +94,7 @@ ros2 run nav2_map_server map_saver_cli -f ~/maps/run_$(date +%Y%m%d_%H%M%S)
 
 The SLAM map uses 5 cm cells and updates every second, with a scan added every 0.2 m or 0.17 rad of movement, so the frontiers keep up with the car. SLAM adds no scans while the car is parked, so the map at the start of a run is little more than the first scan.
 
-The explorer prints why it chose or rejected each goal in its tmux window. To watch the run from your computer in RViz, see [Jetson Setup step 11](Jetson-Setup#wireguard-vpn).
+The explorer prints why it chose or rejected each goal in its tmux window. To watch the run from your computer in RViz, see [Jetson Setup step 12](Jetson-Setup#wireguard-vpn).
 
 6. Tuning
 
@@ -151,7 +159,7 @@ Do not run ROS with `sudo` again.
 export ROS_DOMAIN_ID=42
 export ROS_LOCALHOST_ONLY=1
 ```
-With loopback only, tools on your computer cannot see the racer's topics. To run RViz on your computer, set up the VPN and Cyclone DDS settings in [Jetson Setup step 11](Jetson-Setup#wireguard-vpn); they replace `ROS_LOCALHOST_ONLY=1` while still keeping other machines' ROS traffic out.
+With loopback only, tools on your computer cannot see the racer's topics. To run RViz on your computer, set up the VPN and Cyclone DDS settings in [Jetson Setup step 12](Jetson-Setup#wireguard-vpn); they replace `ROS_LOCALHOST_ONLY=1` while still keeping other machines' ROS traffic out.
 </details>
 
 <details>
@@ -192,9 +200,9 @@ sudo sysctl -p /etc/sysctl.d/60-ros2-large-messages.conf
 <details>
 <summary><b>The car drives backwards when it should drive forwards</b></summary>
 
-**Cause:** the sign of `speed_to_erpm_gain` does not match how the motor is wired. On our car it must be negative (−4614), in both the bringup `vesc.yaml` and `vesc_ekf.yaml`.
+**Cause:** the sign of `speed_to_erpm_gain` does not match how the motor is wired. On our car it must be negative (−4614), in `vesc_ekf.yaml`.
 
-**Fix:** flip the sign in both files. Check the direction with the lidar (the range ahead should shrink), not with odometry, because odometry flips sign together with the command.
+**Fix:** flip the sign. Check the direction with the lidar (the range ahead should shrink), not with odometry, because odometry flips sign together with the command.
 </details>
 
 <details>

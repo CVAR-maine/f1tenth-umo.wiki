@@ -9,6 +9,7 @@
 ### Installing Software
 * [[Jetson Setup | Jetson-Setup]]
   * [Remote Desktop (VNC)](Jetson-Setup#remote-desktop-over-vnc)
+  * [F1TENTH Driver Stack](Jetson-Setup#driver-stack)
   * [WireGuard VPN](Jetson-Setup#wireguard-vpn)
 * [[VESC Setup | VESC-Setup]]
 ### Running F1Tenth Exploration

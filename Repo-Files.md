@@ -8,7 +8,7 @@
 |---|---|
 | `vesc6_upenn_foc.xml` | Prewritten VESC motor configuration (see [VESC Setup](VESC-Setup)) |
 | `BOM.xlsx` | Every part needed to build the car (see [BOM](BOM)) |
-| `wireguard/wg0-car.conf.example`, `wireguard/wg0-computer.conf.example` | WireGuard configs for the racer and your computer, with placeholders for the keys (see [Jetson Setup step 11](Jetson-Setup#wireguard-vpn)) |
+| `wireguard/wg0-car.conf.example`, `wireguard/wg0-computer.conf.example` | WireGuard configs for the racer and your computer, with placeholders for the keys (see [Jetson Setup step 12](Jetson-Setup#wireguard-vpn)) |
 
 ## `f1tenth_exploration`
 
@@ -20,7 +20,7 @@ Everything for autonomous exploration. It runs on the racer; see [Running Explor
 |---|---|
 | `run_exploration.sh` | Starts everything in a tmux session called `explore` (`--attach`, `--no-drive`, `--kill`) |
 | `run_watchdog.sh` | Stops the run after a time limit, on low battery, or when the VESC disappears |
-| `ros_net.sh` | Sets the DDS network: loopback only, or the WireGuard tunnel when `~/.config/wg/ros_net` says `wg` (see [Jetson Setup step 11](Jetson-Setup#wireguard-vpn)) |
+| `ros_net.sh` | Sets the DDS network: loopback only, or the WireGuard tunnel when `~/.config/wg/ros_net` says `wg` (see [Jetson Setup step 12](Jetson-Setup#wireguard-vpn)) |
 | `exploration_launch.py` | Launches the IMU conditioner, EKF, SLAM Toolbox, Nav2 and the cmd_vel bridge |
 | `frontier_explorer.py` | Picks frontier goals and sends them to Nav2 |
 | `cmd_vel_to_ackermann.py` | Converts Nav2's velocity commands to steering angle and speed, with the 0.6 m/s cap and 0.45 m/s floor |
@@ -43,12 +43,8 @@ Everything for autonomous exploration. It runs on the racer; see [Running Explor
 |---|---|
 | `drive_fwd.sh` | Drives straight for a short burst to check the steering trim |
 | `set_offset.sh` | Sets the steering servo offset |
-| `steering_trim.py` | Calibrates the trim so a zero command drives straight |
-| `hold_centre.sh` | Holds the steering at centre so the linkage can be adjusted |
-| `sweep_steering.sh` | Sweeps the steering left and right with the car still |
 | `servo_limit_test.sh` | Finds the servo's real travel limits |
 | `speed_threshold.py` | Finds the lowest speed that actually turns the wheels |
-| `safe_drive.sh` | Drives forward only if there is room |
 
 ### Diagnostics
 
@@ -56,12 +52,7 @@ Everything for autonomous exploration. It runs on the racer; see [Running Explor
 |---|---|
 | `map_snapshot.py` | Saves the map and both costmaps as PNGs, plus a polar plot of the scan |
 | `map_recorder.py` | Records the map and costmaps as video frames during a run |
-| `make_demo.sh` | Turns a run's recordings into videos |
 | `space_probe.py` | Reports clearance around the car and the cost under its footprint |
-| `path_probe.py` | Samples costmap cost along the planned path, for controller aborts |
-| `gap_probe.py` | Measures how wide the gaps in the map are |
-| `fwd_probe.py` | Drives straight while logging every stage of the command chain and the lidar range ahead |
-| `mount_probe.py`, `mount_probe_near.py` | Locate close lidar returns in the car's frame |
 
 ## `remote_viz`
 

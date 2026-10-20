@@ -149,9 +149,28 @@ The Hokuyo 10LX connects to the Jetson via ethernet. It is this necessary to con
 
 Open "Network Configuration" in the Linux GUI. In the IPv4 tab, add a connection to "eth0" with an IP address of "192.168.0.15", a subnet mask of "255.255.255.0", and a gateway of "192.168.0.10". Save the connection as "Hokuyo". This can then be verified by attempting to ping 192.168.0.10.
 
+<a id="driver-stack"></a>
+11. Building the F1TENTH driver stack
+
+The [f1tenth_system](https://github.com/f1tenth/f1tenth_system) workspace holds the drivers for the VESC, the Hokuyo lidar and the joystick, and the `ackermann_mux` that lets the joystick override autonomy.
+```
+mkdir -p ~/f1tenth_ws/src && cd ~/f1tenth_ws/src
+git clone -b humble-devel https://github.com/f1tenth/f1tenth_system.git
+cd f1tenth_system && git submodule update --init --force --remote
+cd ~/f1tenth_ws
+rosdep install --from-paths src -i -y
+colcon build
+echo "source ~/f1tenth_ws/install/setup.bash" >> ~/.bashrc
+```
+The VESC settings for this car (steering offset, servo limits, motor direction) are not taken from this workspace: exploration starts it with `f1tenth_exploration/vesc_ekf.yaml` from our repo instead.
+
+One edit is needed: in `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapping publishes zero speed to `teleop` whenever a joystick is connected, which blocks every autonomous command. Change its `topic_name` from `teleop` to `/dev/null_default`, then run `colcon build` again. Holding LB (button 4) still gives manual control and works as the e-stop.
+
+Check it with the car on a stand: `ros2 launch f1tenth_stack bringup_launch.py`, hold LB and move the sticks; the wheels should respond.
+
 <a id="wireguard-vpn"></a>
 
-11. WireGuard VPN to your computer (optional)
+12. WireGuard VPN to your computer (optional)
 
 The racer's WiFi address can change, and on a shared lab or campus network your computer and the racer are often on different subnets that only sometimes route to each other, so SSH and ROS keep dropping. A WireGuard VPN gives each machine a fixed private address (racer `10.0.0.2`, computer `10.0.0.3`) that stays the same on any network, and encrypts the traffic. The racer listens; your computer dials in, so this works even when your computer is behind NAT.
 
