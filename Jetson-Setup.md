@@ -125,6 +125,12 @@ ping -c 4 192.168.0.10
 
 The [[f1tenth_system](https://github.com/f1tenth/f1tenth_system)](https://github.com/f1tenth/f1tenth_system) workspace holds the drivers for the VESC, the Hokuyo lidar and the joystick. It also has `ackermann_mux`, which lets the joystick override autonomy.
 
+First, install ASIO with 
+
+```
+sudo apt install ros-humble-asio-cmake-module 
+```
+
 ```bash
 mkdir -p ~/f1tenth_ws/src && cd ~/f1tenth_ws/src
 git clone -b humble-devel https://github.com/f1tenth/f1tenth_system.git
@@ -155,7 +161,6 @@ In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapp
 2. Rebuild:
 
    ```bash
-   sudo apt install ros-humble-asio-cmake-module 
    cd ~/f1tenth_ws
    colcon build
    ```
