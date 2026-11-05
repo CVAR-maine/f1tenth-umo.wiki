@@ -94,7 +94,7 @@ nmcli device status
 Create the Hokuyo connection. Replace `eth0` with your port name (enP8p1s0) if it is different:
 
 ```bash
-sudo nmcli con add type ethernet con-name Hokuyo ifname eth0 \
+sudo nmcli con add type ethernet con-name Hokuyo ifname enP8p1s0 \
   ipv4.method manual ipv4.addresses 192.168.0.15/24 ipv4.gateway 192.168.0.10
 ```
 
