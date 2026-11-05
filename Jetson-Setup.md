@@ -137,14 +137,25 @@ echo "source ~/f1tenth_ws/install/setup.bash" >> ~/.bashrc
 
 > **Note:** The VESC settings for this car (steering offset, servo limits, motor direction) don't come from this workspace. Exploration starts the VESC with `f1tenth_exploration/vesc_ekf.yaml` from our repo instead.
 
+Now you have to add the LiDAR's IP to the f1-tenth config stack
+
+```
+ nano f1tenth_ws/src/f1tenth_system/f1tenth_stack/config/sensors.yaml 
+```
+
+Next change `ip_address` to the `192.168.0.10` 
+
+
 ### Required edit: joystick default mapping
 
 In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapping publishes zero speed to `teleop` whenever a joystick is connected. That blocks every autonomous command.
+
 
 1. Change the `default` mapping's `topic_name` from `teleop` to `/dev/null_default`.
 2. Rebuild:
 
    ```bash
+   sudo apt install ros-humble-asio-cmake-module 
    cd ~/f1tenth_ws
    colcon build
    ```
