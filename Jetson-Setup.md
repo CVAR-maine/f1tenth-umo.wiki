@@ -70,19 +70,20 @@ KERNEL=="js[0-9]*", ACTION=="add", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c
 (NO GUI)
 Over SSH, there is no ui; we have to use NMCLI
 
-nmcli device status  # check for etho or enP8p1s0
+```nmcli device status  # check for etho or enP8p1s0 ```
 
-# 2. Create the Hokuyo connection (change eth0 in the command below to enP8p1s0) 
+Create the Hokuyo connection (change eth0 in the command below to enP8p1s0) 
 
-sudo nmcli con add type ethernet con-name Hokuyo ifname eth0 \
-  ipv4.method manual ipv4.addresses 192.168.0.15/24 ipv4.gateway 192.168.0.10
+```sudo nmcli con add type ethernet con-name Hokuyo ifname eth0 \
+  ipv4.method manual ipv4.addresses 192.168.0.15/24 ipv4.gateway 192.168.0.10 ```
 
-# 3. Turn it on
-sudo nmcli con up Hokuyo
+Turn it on
 
-# 4. Check it
-ip addr show eth0        # should show 192.168.0.15/24
-ping -c 4 192.168.0.10   # the Hokuyo should reply
+```sudo nmcli con up Hokuyo```
+
+Check it
+
+```ping -c 4 192.168.0.10```  # the Hokuyo should reply
 
 
 (GUI)
@@ -91,19 +92,7 @@ The Hokuyo 10LX connects to the Jetson via Ethernet. You must configure a static
 Open "Network Configuration" in the Linux GUI. In the IPv4 tab, add a connection to "eth0" with an IP address of "192.168.0.15", a subnet mask of "255.255.255.0", and a gateway of "192.168.0.10". Save the connection as "Hokuyo". This can then be verified by attempting to ping 192.168.0.10.
 
 
-First, as root, open /etc/udev/rules.d/99-hokuyo.rules in a text editor to create a new rules file for the Hokuyo. Copy the following rule exactly as it appears below in a single line and save it:
-
-KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="15d1", MODE="0666", GROUP="dialout", SYMLINK+="sensors/hokuyo"
-
-Then open  and add this rule for the joypad:
-
-
-
-<a id="driver-stack"></a>
-
-
-
-11. Building the F1TENTH driver stack
+8. Building the F1TENTH driver stack
 
 The [f1tenth_system](https://github.com/f1tenth/f1tenth_system) workspace holds the drivers for the VESC, the Hokuyo lidar and the joystick, and the `ackermann_mux` that lets the joystick override autonomy.
 ```
