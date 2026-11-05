@@ -91,7 +91,7 @@ Find the Ethernet port name. It is usually `eth0` or `enP8p1s0`:
 nmcli device status
 ```
 
-Create the Hokuyo connection. Replace `eth0` with your port name if it is different:
+Create the Hokuyo connection. Replace `eth0` with your port name (enP8p1s0) if it is different:
 
 ```bash
 sudo nmcli con add type ethernet con-name Hokuyo ifname eth0 \
