@@ -143,6 +143,7 @@ echo "source ~/f1tenth_ws/install/setup.bash" >> ~/.bashrc
 
 > **Note:** The VESC settings for this car (steering offset, servo limits, motor direction) don't come from this workspace. Exploration starts the VESC with `f1tenth_exploration/vesc_ekf.yaml` from our repo instead.
 
+
 Now you have to add the LiDAR's IP to the f1-tenth config stack
 
 ```
