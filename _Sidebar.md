@@ -14,4 +14,3 @@
 * [[WireGuard VPN (optional) | WireGuard-VPN]]
 ### Running F1Tenth Exploration
 * [[Files in this Repo | Repo-Files]]
-* [[Running Exploration | Running-Exploration]]
