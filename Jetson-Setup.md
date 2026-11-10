@@ -159,7 +159,7 @@ Next change `ip_address` to the `192.168.0.10`
 sudo systemctl restart bluetooth
 ```
 
-Next power on the Bluetooth and make it pairable
+Next, we will power on the Bluetooth and make it pairable
 **Note** Some of these commands will fail if the bluetooth is already ready
 
 ```
