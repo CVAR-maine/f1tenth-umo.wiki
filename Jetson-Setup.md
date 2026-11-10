@@ -236,6 +236,7 @@ In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapp
    ```bash
    cd ~/f1tenth_ws
    colcon build
+   source install/setup.bash
    ```
 
 Holding **LB** (button 4) still gives manual control and works as the e-stop.
