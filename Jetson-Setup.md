@@ -227,7 +227,19 @@ You should see something like this
 Make sure the permissions `crw-rw----` and group is `input`. Also make sure the current user is member of the group `input`. (*If not*, you can add the user `$USER` to the group `input` using `sudo adduser $USER input`.) (Technical note: `joy_linux` package uses `/dev/input/js0`, while `joy_node` package uses SDL2 `/dev/input/event*`)
 
 
-### Required edit: joystick default mapping
+
+### Test it
+
+With the car on a stand, run:
+
+```bash
+ros2 launch f1tenth_stack bringup_launch.py
+```
+
+Hold **LB** and move the sticks. The wheels should respond.
+
+
+### Required Only if you are planning to run robot without joystick
 
 In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapping publishes zero speed to `teleop` whenever a joystick is connected. That blocks every autonomous command.
 
@@ -242,13 +254,3 @@ In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapp
    ```
 
 Holding **LB** (button 4) still gives manual control and works as the e-stop.
-
-### Test it
-
-With the car on a stand, run:
-
-```bash
-ros2 launch f1tenth_stack bringup_launch.py
-```
-
-Hold **LB** and move the sticks. The wheels should respond.
