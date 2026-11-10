@@ -27,16 +27,7 @@ ros2 run demo_nodes_cpp talker
 
 ## On the laptop
 
-In one of the terminals
-```bash
-export RMW_IMPLEMENTATION=rmw_zenoh_cpp # tell ROS about the middleware
-export ZENOH_CONFIG_OVERRIDE='mode="client";connect/endpoints=["tcp/localhost:7447"]'
-export ROS_DOMAIN_ID=1
-source /opt/ros/humble/setup.bash
-ros2 run rmw_zenoh_cpp rmw_zenohd &
-```
-
-In another terminal
+In a terminal
 ```bash
 export RMW_IMPLEMENTATION=rmw_zenoh_cpp # tell ROS about the middleware
 export ZENOH_CONFIG_OVERRIDE='mode="client";connect/endpoints=["tcp/localhost:7447"]'
