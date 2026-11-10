@@ -224,8 +224,14 @@ You should see something like this
 /dev/input/js0 /dev/input/event0
 ```
 
-Make sure the permissions `crw-rw----` and group is `input`. Also make sure the current user is member of the group `input`. (*If not*, you can add the user `$USER` to the group `input` using `sudo adduser $USER input`.) (Technical note: `joy_linux` package uses `/dev/input/js0`, while `joy_node` package uses SDL2 `/dev/input/event*`)
+Next run this command to enable the controller to autoconnect at start up
 
+```
+sudo sed -i 's/#AutoEnable=false/AutoEnable=true/' /etc/bluetooth/main.conf
+sudo systemctl restart bluetooth
+```
+
+Make sure the permissions `crw-rw----` and group is `input`. Also make sure the current user is member of the group `input`. (*If not*, you can add the user `$USER` to the group `input` using `sudo adduser $USER input`.) (Technical note: `joy_linux` package uses `/dev/input/js0`, while `joy_node` package uses SDL2 `/dev/input/event*`)
 
 
 ### Test it
