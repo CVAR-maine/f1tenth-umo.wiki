@@ -147,7 +147,7 @@ echo "source ~/f1tenth_ws/install/setup.bash" >> ~/.bashrc
 Now you have to add the LiDAR's IP to the f1-tenth config stack
 
 ```
- nano f1tenth_ws/src/f1tenth_system/f1tenth_stack/config/sensors.yaml 
+ nano ~/f1tenth_ws/src/f1tenth_system/f1tenth_stack/config/sensors.yaml 
 ```
 
 Next change `ip_address` to the `192.168.0.10` 
@@ -215,14 +215,16 @@ bluetoothctl connect MAC_ADDRESS
 
 Finally, double-check if the controller has connected
 ```
-ls /dev/input/js*      
+ls /dev/input/js*  /dev/input/event*
 ```
 
 You should see something like this
 
 ```
-/dev/input/js0
+/dev/input/js0 /dev/input/event0
 ```
+
+Make sure the permissions `crw-rw----` and group is `input`. Also make sure the current user is member of the group `input`. (*If not*, you can add the user `$USER` to the group `input` using `sudo adduser $USER input`.) (Technical note: `joy_linux` package uses `/dev/input/js0`, while `joy_node` package uses SDL2 `/dev/input/event*`)
 
 
 ### Required edit: joystick default mapping
