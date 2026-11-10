@@ -11,6 +11,7 @@
 * [[Jetson Setup | Jetson-Setup]]
   * [F1TENTH Driver Stack](Jetson-Setup#driver-stack)
 * [[VESC Setup | VESC-Setup]]
+* [[Zenoh connection | Zenoh-Connection-between-the-robot-and-the-laptop]]
 * [[WireGuard VPN (optional) | WireGuard-VPN]]
 ### Running F1Tenth Exploration
 * [[Files in this Repo | Repo-Files]]
