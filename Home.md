@@ -12,4 +12,4 @@ A basic understanding of working in a linux environment will be helpful in setti
 
 Watch the whole build in under three minutes on the [[Build Timelapse | Build-Timelapse]] page.
 
-[![Build timelapse preview. Click to play the full video.](images/build-timelapse-preview.gif)](https://github.com/StepLogic/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)
+[![Build timelapse preview. Click to play the full video.](images/build-timelapse-preview.gif)](https://github.com/CVAR-maine/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)

@@ -2,9 +2,9 @@
 
 The whole build in 2 minutes 36 seconds: about 2½ hours of work on Oct 15, 2026, from stripping the stock Traxxas to the finished car. The clock in the corner shows the time of day.
 
-[![Build timelapse preview. Click to play the full video.](images/build-timelapse-preview.gif)](https://github.com/StepLogic/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)
+[![Build timelapse preview. Click to play the full video.](images/build-timelapse-preview.gif)](https://github.com/CVAR-maine/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)
 
-**[▶ Watch the full timelapse (MP4, 2:36, 27 MB)](https://github.com/StepLogic/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)**
+**[▶ Watch the full timelapse (MP4, 2:36, 27 MB)](https://github.com/CVAR-maine/f1tenth-umo/raw/main/media/f1tenth_build_timelapse.mp4)**
 
 The steps in the video follow these pages:
 

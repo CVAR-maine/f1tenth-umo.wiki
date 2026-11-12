@@ -15,9 +15,9 @@ sudo apt install -y ros-humble-navigation2 ros-humble-nav2-bringup \
 ros2 pkg list | grep -c nav2
 ```
 
-Clone [this repo](https://github.com/StepLogic/f1tenth-umo) on the racer. The scripts expect the exploration folder at `~/f1tenth_exploration`, so link it there; every command below runs from that folder.
+Clone [this repo](https://github.com/CVAR-maine/f1tenth-umo) on the racer. The scripts expect the exploration folder at `~/f1tenth_exploration`, so link it there; every command below runs from that folder.
 ```
-git clone https://github.com/StepLogic/f1tenth-umo.git ~/f1tenth-umo
+git clone https://github.com/CVAR-maine/f1tenth-umo.git ~/f1tenth-umo
 ln -s ~/f1tenth-umo/f1tenth_exploration ~/f1tenth_exploration
 cd ~/f1tenth_exploration
 ```

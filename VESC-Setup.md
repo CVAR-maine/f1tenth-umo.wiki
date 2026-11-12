@@ -30,7 +30,7 @@ Go into "App Settings" > "General" > "Enable Servo Output". Set this option to T
 
 6. Upload Config XML
 
-Select "File" > "Load Motor Configuration XML" and select the [provided XML config file](https://github.com/StepLogic/f1tenth-umo/blob/main/config/vesc6_upenn_foc.xml). After the file is uploaded, use the "Write Motor Configuration" button (down arrow with letter 'M') on the right side of the screen to upload this config.
+Select "File" > "Load Motor Configuration XML" and select the [provided XML config file](https://github.com/CVAR-maine/f1tenth-umo/blob/main/config/vesc6_upenn_foc.xml). After the file is uploaded, use the "Write Motor Configuration" button (down arrow with letter 'M') on the right side of the screen to upload this config.
 ![VESC tool showing load motor config XML option.](images/vs-upload-xml.png)
 
 7. Detecting / Calculating Motor Parameters
