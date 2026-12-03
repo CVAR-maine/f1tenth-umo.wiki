@@ -14,7 +14,7 @@ sudo apt install nano
 You will mostly work with the racer over a remote connection. SSH is convenient and usually enough, but you can set up a remote desktop if needed.
 
 ```bash
-ssh -L 7447:localhost:7447 -X your-user@your-board-ip
+ssh -X -L 7447:localhost:7447 -X your-user@your-board-ip
 ```
 
 ## 3. Install ROS 2
