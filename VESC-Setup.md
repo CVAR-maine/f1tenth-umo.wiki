@@ -45,3 +45,7 @@ Be sure to use the "Apply" button at the bottom of the screen to apply the detec
 
 Go to the "Sensorless" tab at the top of the screen. Change both the "Openloop Hysteresis" and "Openloop Time" to 0.01. Be sure to save this to the VESC using the "Write Motor Configuratoin" button when you are done.
 ![VESC tool showing Openloop setting changes](images/vs-openloop.png)
+
+## Calibrating VESC odometry
+
+Follow the instructions [here](https://f1tenth-doc.readthedocs.io/en/latest/getting_started/driving/drive_calib_odom.html)
